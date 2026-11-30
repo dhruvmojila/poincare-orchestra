@@ -42,6 +42,7 @@ def test_cli_json_outputs(capsys):
     assert main(["eval", "support_kb", "--json"]) == 0
     rep = EvalReport.model_validate_json(capsys.readouterr().out)
     assert rep.scenario == "support_kb" and rep.tasks == 4
+    assert all(isinstance(t["found"], list) and isinstance(t["missing"], list) for t in rep.per_task)
 
 
 def test_cli_export(tmp_path, capsys):

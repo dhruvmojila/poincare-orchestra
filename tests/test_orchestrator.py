@@ -66,6 +66,10 @@ def test_eval_report_json():
     back = EvalReport.model_validate_json(rep.to_json())
     assert back == rep and back.summary() == rep.summary()
     assert 0.0 <= rep.facet_recall <= 1.0 and len(rep.per_task) == len(sc.tasks)
+    for entry, task in zip(rep.per_task, sc.tasks, strict=True):
+        assert isinstance(entry["found"], list) and isinstance(entry["missing"], list)
+        assert sorted(entry["found"] + entry["missing"]) == sorted(task.expected_facets)
+        assert entry["facet_recall"] == len(entry["found"]) / max(1, len(task.expected_facets))
 
 
 def test_pipeline_stages_are_logged(caplog: pytest.LogCaptureFixture):

@@ -10,7 +10,7 @@
 | `mean_weighted_score` | mean of the synthesis objective `J` (eq. 7) over tasks |
 | `constraints_met_rate` | share of tasks whose final synthesis satisfied every epsilon constraint |
 | `throttle_events` | number of throttle events (including `error: <type>` events) recorded by the router over the whole evaluation |
-| `per_task` | per task: `question`, `facet_recall`, `missing` facets, `J`, number of `subtasks` |
+| `per_task` | per task: `question`, `facet_recall`, `found` and `missing` facets, `J`, number of `subtasks` |
 
 Facet recall is deliberately simple: it measures whether the *right records* reached the answer, which is what the controller, the retrieval and the synthesis are responsible for. It does not judge wording, and with mock providers it cannot judge reasoning. It is not the paper's evaluation (expert ratings, bits per token, response time; see [Paper mapping](paper-mapping.md)).
 
