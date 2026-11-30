@@ -241,6 +241,7 @@ class Orchestrator:
                 {
                     "question": task.question,
                     "facet_recall": recall,
+                    "found": found,
                     "missing": missing,
                     "J": res.synthesis.weighted_score,
                     "subtasks": len(res.plan.subtasks),
